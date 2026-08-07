@@ -1383,6 +1383,8 @@ body::before {
   .skills-categories-grid { grid-template-columns: 1fr; }
   .skill-pills-grid { grid-template-columns: 1fr 1fr; }
   .about-info-grid { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-featured-body { flex-direction: column; gap: 24px; }
 }
 
 @media (max-width: 480px) {
@@ -1393,5 +1395,272 @@ body::before {
   .hero-stats { justify-content: space-around; }
   .skill-pills-grid { grid-template-columns: 1fr; }
   .project-card-inner { padding: 20px; }
+  .proj-featured-left { gap: 12px; }
 }
 
+/* ===== NEW PROJECTS BENTO CSS ===== */
+/* Featured project */
+.proj-featured {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.3s ease;
+}
+
+.proj-featured:hover {
+  border-color: color-mix(in srgb, var(--accent, var(--gold)) 50%, transparent);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--accent, var(--gold)) 15%, transparent);
+  transform: translateY(-4px);
+}
+
+.proj-featured-glow {
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.proj-featured:hover .proj-featured-glow { opacity: 0.15; }
+
+.proj-featured-border {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.proj-featured:hover .proj-featured-border { opacity: 1; }
+
+.proj-featured-body {
+  display: flex;
+  gap: 40px;
+  padding: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.proj-featured-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1.2;
+}
+
+.proj-num-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: 'Fira Code', monospace;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.proj-featured-icon {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  border: 1px solid;
+  transition: box-shadow 0.3s;
+}
+
+.proj-featured:hover .proj-featured-icon {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent, var(--gold)) 35%, transparent);
+}
+
+.proj-featured-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.proj-featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.proj-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  border: 1px solid;
+  transition: transform 0.2s;
+}
+
+.proj-tag:hover { transform: translateY(-1px); }
+
+.proj-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent, var(--gold)) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, var(--gold)) 8%, transparent);
+  color: var(--accent, var(--gold));
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+
+.proj-github-btn:hover {
+  background: color-mix(in srgb, var(--accent, var(--gold)) 16%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, var(--gold)) 25%, transparent);
+  transform: translateY(-2px);
+}
+
+.proj-featured-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  flex: 1;
+}
+
+.proj-featured-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.proj-bullet-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+/* Secondary project 2-column grid */
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.proj-card {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.3s ease;
+}
+
+.proj-card:hover {
+  border-color: color-mix(in srgb, var(--accent, var(--gold)) 45%, transparent);
+  box-shadow: 0 16px 50px color-mix(in srgb, var(--accent, var(--gold)) 14%, transparent);
+  transform: translateY(-5px);
+}
+
+.proj-card-glow {
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.proj-card:hover .proj-card-glow { opacity: 0.14; }
+
+.proj-card-border {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.proj-card:hover .proj-card-border { opacity: 1; }
+
+.proj-card-num {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'Fira Code', monospace;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.proj-card-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  border: 1px solid;
+  transition: box-shadow 0.3s;
+}
+
+.proj-card:hover .proj-card-icon {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, var(--gold)) 30%, transparent);
+}
+
+.proj-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.proj-card-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.proj-card-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.proj-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.proj-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
