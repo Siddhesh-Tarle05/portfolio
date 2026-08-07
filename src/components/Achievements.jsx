@@ -4,17 +4,17 @@ import { FiAward, FiStar, FiCode } from 'react-icons/fi'
 const achievements = [
   {
     icon: <FiAward size={28} />,
-    title: '3rd Place — Nexus 2.0 Hackathon',
+    title: '3rd Place - Nexus 2.0 Hackathon',
     sub: 'IIT Pune',
   },
   {
     icon: <FiStar size={28} />,
-    title: 'Won 2 Hackathons',
-    sub: 'Participated in 5+ Hackathons total',
+    title: '3rd place - project expo',
+    sub: 'APCOE pune',
   },
   {
     icon: <FiCode size={28} />,
-    title: '100+ DSA Problems Solved',
+    title: '160+ DSA Problems Solved',
     sub: 'Strong algorithmic problem-solving skills',
   },
 ]

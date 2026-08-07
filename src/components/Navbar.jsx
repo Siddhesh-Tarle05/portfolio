@@ -4,7 +4,6 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -43,7 +42,7 @@ export default function Navbar() {
             ))}
             <li>
               <a
-                href="/SIDDHESH_RESUME.pdf"
+                href="/Siddhesh_resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="navbar-resume-btn"

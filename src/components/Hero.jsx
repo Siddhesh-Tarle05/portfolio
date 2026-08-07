@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FiGithub, FiLinkedin, FiArrowDown } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiArrowDown, FiMail } from 'react-icons/fi'
 
 const roles = ['MERN Stack Developer', 'Full-Stack Developer', 'Problem Solver', 'Hackathon Enthusiast']
 
@@ -45,17 +45,20 @@ export default function Hero() {
 
       <div className="container">
         <div className="hero-content">
+
+          {/* Eyebrow */}
           <div className="hero-eyebrow">
             <div className="hero-eyebrow-line" />
             <span className="hero-eyebrow-text">Hello, World!</span>
           </div>
 
+          {/* Name */}
           <h1 className="hero-name">
-            <span className="hero-name-first">Siddhesh</span>
-            <br />
+            <span className="hero-name-first">Siddhesh </span>
             <span className="hero-name-last">Tarle</span>
           </h1>
 
+          {/* Typewriter role */}
           <div className="hero-title-wrap">
             <span className="hero-title-text">I'm a </span>
             <span className="hero-title-highlight">
@@ -64,13 +67,14 @@ export default function Hero() {
             </span>
           </div>
 
+          {/* Summary */}
           <p className="hero-summary">
-            Aspiring Software Developer skilled in MERN Stack development. Experienced in
-            building full-stack web applications with strong problem-solving, debugging,
-            and teamwork skills. Passionate about learning new technologies and creating
-            impactful software solutions.
+            Full-Stack Developer skilled in the MERN Stack, building scalable and
+            performant web applications. Experienced in cloud infrastructure, AI integrations,
+            and real-time systems with a track record in hackathons and open-source projects.
           </p>
 
+          {/* CTA Buttons */}
           <div className="hero-cta">
             <a href="#projects" className="btn-primary" onClick={scrollTo('#projects')}>
               View My Work
@@ -79,69 +83,55 @@ export default function Hero() {
             <a href="#contact" className="btn-secondary" onClick={scrollTo('#contact')}>
               Get In Touch
             </a>
+          </div>
+
+          {/* Social Icons Row */}
+          <div className="hero-social">
             <a
               href="https://github.com/Siddhesh-Tarle05"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ padding: '13px 18px' }}
+              className="hero-social-link"
               aria-label="GitHub"
             >
               <FiGithub size={18} />
+              <span>GitHub</span>
             </a>
             <a
               href="https://www.linkedin.com/in/siddhesh-tarle-05301a349/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ padding: '13px 18px' }}
+              className="hero-social-link"
               aria-label="LinkedIn"
             >
               <FiLinkedin size={18} />
+              <span>LinkedIn</span>
             </a>
           </div>
 
+          {/* Stats */}
           <div className="hero-stats">
             <div className="hero-stat">
-              <span className="hero-stat-number">5+</span>
+              <span className="hero-stat-number">7+</span>
               <span className="hero-stat-label">Hackathons</span>
             </div>
             <div className="hero-stat">
-              <span className="hero-stat-number">2</span>
-              <span className="hero-stat-label">Wins</span>
-            </div>
-            <div className="hero-stat">
-              <span className="hero-stat-number">100+</span>
+              <span className="hero-stat-number">160+</span>
               <span className="hero-stat-label">DSA Problems</span>
             </div>
             <div className="hero-stat">
-              <span className="hero-stat-number">8.4</span>
+              <span className="hero-stat-number">8.2</span>
               <span className="hero-stat-label">CGPA</span>
             </div>
           </div>
         </div>
       </div>
 
+      {/* Scroll Indicator */}
       <a
         href="#about"
         onClick={scrollTo('#about')}
-        style={{
-          position: 'absolute',
-          bottom: '40px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          color: 'var(--text-muted)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '8px',
-          textDecoration: 'none',
-          fontSize: '0.75rem',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          animation: 'float 2s ease-in-out infinite',
-          zIndex: 1,
-        }}
+        className="hero-scroll-indicator"
       >
         <span>Scroll</span>
         <FiArrowDown />
@@ -149,3 +139,6 @@ export default function Hero() {
     </section>
   )
 }
+
+
+

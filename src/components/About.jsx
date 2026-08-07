@@ -28,7 +28,7 @@ export default function About() {
           <div className="about-avatar-wrap reveal">
             <div className="about-photo-frame">
               <img
-                src="/photo.jpg"
+                src="/photo.png"
                 alt="Siddhesh Tarle"
                 className="about-photo"
               />
@@ -36,7 +36,7 @@ export default function About() {
           </div>
 
           <div className="about-text reveal" style={{ transitionDelay: '0.15s' }}>
-            <h3>Aspiring Full-Stack Developer</h3>
+            <h3>Full-Stack Developer</h3>
             <p>
               I'm a B.E. Information Technology student at Pune Vidhyarthi Griha's College
               of Engineering and Technology with a CGPA of 8.4. I specialize in MERN Stack
@@ -44,7 +44,7 @@ export default function About() {
             </p>
             <p>
               From cloud-based coding environments with AI agents to financial fraud detection
-              platforms — I've had the opportunity to work on challenging, real-world problems
+              platforms , I've had the opportunity to work on challenging, real-world problems
               in hackathons and personal projects. I thrive in collaborative environments and
               constantly push myself to learn and grow.
             </p>
